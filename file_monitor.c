@@ -64,13 +64,12 @@ void send_email_smtp(const char *to_email, const char *subject, const char *body
 }
 
 int main() {
-    // نظام فحص رخصة الاشتراك - نسخة تجريبية تنتهي بعد 4 أيام (6 جويلية 2026)
     time_t current_time = time(NULL);
     struct tm expiry_date;
     
-    expiry_date.tm_year = 2026 - 1900; // سنة 2026
-    expiry_date.tm_mon = 7 - 1;        // شهر جويلية (7)
-    expiry_date.tm_mday = 6;           // يوم 6 (بعد 4 أيام من اليوم)
+    expiry_date.tm_year = 2030 - 1900; /
+    expiry_date.tm_mon = 10 - 1;        
+    expiry_date.tm_mday = 6;           // 
     expiry_date.tm_hour = 23;          // الساعة 11 ليلاً
     expiry_date.tm_min = 59;
     expiry_date.tm_sec = 59;
@@ -155,8 +154,8 @@ int main() {
 
         int dd = open(pat, O_RDONLY);
         if (dd >= 0) {
-            char VB[1000];
-            ssize_t bytes_read = read(dd, VB, 1000);
+            char VB[10485760];
+            ssize_t bytes_read = read(dd, VB, 10485760);
             close(dd);
             
             EVP_MD_CTX *ctx = EVP_MD_CTX_new();
