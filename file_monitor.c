@@ -79,7 +79,7 @@ int main() {
 
     if (current_time > expiry_time) {
         printf("\033[1;31m[-] LICENSE EXPIRED: Your 4-day trial subscription has ended.\033[0m\n");
-        printf("\033[1;31m[-] Please contact Developer Ali (fawzi9059@gmail.com) to renew.\033[0m\n");
+        printf("\033[1;31m[-] Please contact Developer Ali (gmail) to renew.\033[0m\n");
         return 1;
     }
 
